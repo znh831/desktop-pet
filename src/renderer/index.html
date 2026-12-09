@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Desktop Cat</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="titlebar">
+      <div class="pet-name"><span class="status-dot"></span> Momo</div>
+      <div class="window-actions">
+        <button id="settingsButton" title="Settings">⚙</button>
+        <button id="minimizeButton" title="Minimize">−</button>
+        <button id="closeButton" title="Close">×</button>
+      </div>
+    </header>
+
+    <section id="sceneContainer" class="scene" aria-label="3D yellow and white cat">
+      <canvas id="petCanvas"></canvas>
+      <div id="speechBubble" class="speech-bubble hidden">Hi! Let’s play! 🐾</div>
+    </section>
+
+    <section id="settingsPanel" class="settings hidden">
+      <label>Ollama URL
+        <input id="baseUrl" type="text" value="http://127.0.0.1:11434" />
+      </label>
+      <label>Model
+        <input id="modelName" type="text" value="llama3.2:3b" />
+      </label>
+      <button id="saveSettings">Save</button>
+    </section>
+
+    <section class="chat-panel">
+      <div id="messages" class="messages" aria-live="polite">
+        <div class="message assistant">Meow! I’m Momo. Ask me anything! 🐱</div>
+      </div>
+      <form id="chatForm" class="chat-form">
+        <input id="chatInput" type="text" placeholder="Talk to Momo…" autocomplete="off" />
+        <button type="submit" aria-label="Send">➤</button>
+      </form>
+    </section>
+  </main>
+  <script type="module" src="renderer.js"></script>
+</body>
+</html>
